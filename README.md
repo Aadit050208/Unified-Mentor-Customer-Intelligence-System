@@ -133,13 +133,4 @@ Client Compass/
 - Ticket Categorization: Accuracy > 90%
 - Sentiment Analysis: F1 > 0.88
 
-## 🔐 Ethics & Privacy
-
-- No real customer data exposed
-- Emotion detection for support improvement only
-- Transparent AI decision-making
-
-## 📝 License
-
-MIT License
 
