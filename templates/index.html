@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Client Compass 🧭 - AI-Powered Customer Support Intelligence</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <h1>🧭 Client Compass</h1>
+                <p class="subtitle">AI-Powered Customer Support Intelligence Platform</p>
+            </div>
+        </header>
+
+        <!-- Navigation Tabs -->
+        <div class="tabs">
+            <button class="tab-btn active" data-tab="analyzer">🎫 Ticket Analyzer</button>
+            <button class="tab-btn" data-tab="predictions">🔮 Predictions</button>
+            <button class="tab-btn" data-tab="dashboard">📊 Dashboard</button>
+        </div>
+
+        <!-- Tab Content -->
+        <div class="tab-content active" id="analyzer">
+            <div class="card">
+                <h2>Live Ticket Analyzer</h2>
+                <p class="reassuring-message">🔍 <strong>Understanding your needs</strong> - Let's analyze your ticket together</p>
+                
+                <form id="analyzerForm" class="form">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="ticket_subject">Ticket Subject</label>
+                            <input type="text" id="ticket_subject" name="ticket_subject" placeholder="Brief description of your issue...">
+                        </div>
+                        <div class="form-group">
+                            <label for="ticket_priority">Priority</label>
+                            <select id="ticket_priority" name="ticket_priority">
+                                <option value="Low">Low</option>
+                                <option value="Medium" selected>Medium</option>
+                                <option value="High">High</option>
+                                <option value="Critical">Critical</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="ticket_channel">Channel</label>
+                            <select id="ticket_channel" name="ticket_channel">
+                                <option value="Email" selected>Email</option>
+                                <option value="Phone">Phone</option>
+                                <option value="Chat">Chat</option>
+                                <option value="Social Media">Social Media</option>
+                                <option value="Portal">Portal</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="product_category">Product Category</label>
+                            <select id="product_category" name="product_category">
+                                <option value="Electronics">Electronics</option>
+                                <option value="Software" selected>Software</option>
+                                <option value="Hardware">Hardware</option>
+                                <option value="Subscription">Subscription</option>
+                                <option value="Service">Service</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="ticket_description">Ticket Description</label>
+                        <textarea id="ticket_description" name="ticket_description" rows="5" placeholder="Please describe your issue in detail..." required></textarea>
+                    </div>
+                    
+                    <button type="submit" class="btn-primary">🔮 Analyze Ticket</button>
+                </form>
+                
+                <div id="analyzerResults" class="results hidden"></div>
+            </div>
+        </div>
+
+        <div class="tab-content" id="predictions">
+            <div class="card">
+                <h2>Predictive Panel</h2>
+                <p class="reassuring-message">🔮 <strong>Looking ahead</strong> - Predictive insights for proactive support</p>
+                
+                <form id="predictionForm" class="form">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="pred_priority">Ticket Priority</label>
+                            <select id="pred_priority" name="ticket_priority">
+                                <option value="Low">Low</option>
+                                <option value="Medium" selected>Medium</option>
+                                <option value="High">High</option>
+                                <option value="Critical">Critical</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="pred_channel">Channel</label>
+                            <select id="pred_channel" name="ticket_channel">
+                                <option value="Email" selected>Email</option>
+                                <option value="Phone">Phone</option>
+                                <option value="Chat">Chat</option>
+                                <option value="Social Media">Social Media</option>
+                                <option value="Portal">Portal</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="pred_type">Ticket Type</label>
+                            <select id="pred_type" name="ticket_type">
+                                <option value="Technical Issue" selected>Technical Issue</option>
+                                <option value="Billing Inquiry">Billing Inquiry</option>
+                                <option value="Feature Request">Feature Request</option>
+                                <option value="Account Problem">Account Problem</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="first_response">First Response Time (hours)</label>
+                            <input type="number" id="first_response" name="first_response_time" min="0.1" max="48" step="0.5" value="4.0">
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="resolution_time">Resolution Time (hours)</label>
+                            <input type="number" id="resolution_time" name="time_to_resolution" min="0.5" max="120" step="1.0" value="12.0">
+                        </div>
+                        <div class="form-group">
+                            <label for="response_efficiency">Response Efficiency (0-1)</label>
+                            <input type="number" id="response_efficiency" name="response_efficiency" min="0" max="1" step="0.1" value="0.7">
+                        </div>
+                    </div>
+                    
+                    <button type="submit" class="btn-primary">🔮 Get Predictions</button>
+                </form>
+                
+                <div id="predictionResults" class="results hidden"></div>
+            </div>
+        </div>
+
+        <div class="tab-content" id="dashboard">
+            <div class="card">
+                <h2>Customer Experience Dashboard</h2>
+                <p class="reassuring-message">💙 <strong>We're here to help you</strong> - Your support journey matters to us</p>
+                
+                <div class="metrics-grid">
+                    <div class="metric-card">
+                        <div class="metric-value">4.2</div>
+                        <div class="metric-label">Average Satisfaction</div>
+                        <div class="metric-delta positive">+0.3</div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-value">8.5h</div>
+                        <div class="metric-label">Avg Resolution Time</div>
+                        <div class="metric-delta negative">-2.1h</div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-value">127</div>
+                        <div class="metric-label">Active Tickets</div>
+                        <div class="metric-delta positive">+12</div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-value">2.3h</div>
+                        <div class="metric-label">First Response</div>
+                        <div class="metric-delta negative">-0.5h</div>
+                    </div>
+                </div>
+                
+                <div class="info-box">
+                    <h3>📈 Live Satisfaction Meter</h3>
+                    <div class="gauge-container">
+                        <div class="gauge">
+                            <div class="gauge-fill" style="--percentage: 84%"></div>
+                            <div class="gauge-value">4.2</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
+
